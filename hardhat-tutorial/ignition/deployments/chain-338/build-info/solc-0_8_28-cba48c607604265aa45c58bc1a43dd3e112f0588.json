@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-cba48c607604265aa45c58bc1a43dd3e112f0588",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/Traceability.sol": "project/contracts/Traceability.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Traceability.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.2;\r\n\r\ncontract Traceability {\r\n\r\n    struct Trace {\r\n        uint256 timestamp;\r\n        address actor;\r\n        string location;\r\n        string note;\r\n        string hash; // ipfs / file hash\r\n    }\r\n\r\n    // productId => traces\r\n    mapping(string => Trace[]) private productTraces;\r\n\r\n    // =============================\r\n    // EVENTS\r\n    // =============================\r\n    event TraceAdded(\r\n        string productId,\r\n        address actor,\r\n        string location,\r\n        string note,\r\n        string hash,\r\n        uint256 time\r\n    );\r\n\r\n    // =============================\r\n    // ADD TRACE (WRITE)\r\n    // =============================\r\n    function addTrace(\r\n        string memory productId,\r\n        string memory location,\r\n        string memory note,\r\n        string memory hash\r\n    ) public {\r\n\r\n        productTraces[productId].push(\r\n            Trace({\r\n                timestamp: block.timestamp,\r\n                actor: msg.sender,\r\n                location: location,\r\n                note: note,\r\n                hash: hash\r\n            })\r\n        );\r\n\r\n        emit TraceAdded(\r\n            productId,\r\n            msg.sender,\r\n            location,\r\n            note,\r\n            hash,\r\n            block.timestamp\r\n        );\r\n    }\r\n\r\n    // =============================\r\n    // GET ALL TRACES\r\n    // =============================\r\n    function getTrace(string memory productId)\r\n        public\r\n        view\r\n        returns (Trace[] memory)\r\n    {\r\n        return productTraces[productId];\r\n    }\r\n\r\n    // =============================\r\n    // COUNT\r\n    // =============================\r\n    function getTraceCount(string memory productId)\r\n        public\r\n        view\r\n        returns (uint256)\r\n    {\r\n        return productTraces[productId].length;\r\n    }\r\n}\r\n"
+      }
+    }
+  }
+}
